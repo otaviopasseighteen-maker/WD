@@ -31,8 +31,6 @@ const links = [
 
 function App() {
   const [active, setActive] = useState<string | null>(null);
-  const [cursor, setCursor] = useState({ x: 50, y: 50 });
-  const [pointerInside, setPointerInside] = useState(false);
   const [opened, setOpened] = useState<NodeInfo | null>(null);
   const sceneRef = useRef<HTMLElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
@@ -74,12 +72,14 @@ function App() {
     const rect = event.currentTarget.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width) * 100;
     const y = ((event.clientY - rect.top) / rect.height) * 100;
-    setCursor({ x, y });
-    setPointerInside(true);
+    sceneRef.current?.style.setProperty("--cursor-x", `${x}%`);
+    sceneRef.current?.style.setProperty("--cursor-y", `${y}%`);
+    sceneRef.current?.style.setProperty("--focus-opacity", "1");
     const nearest = nodes
       .map((node) => ({ node, distance: Math.hypot(node.x - x, (node.y - y) * 1.15) }))
       .sort((a, b) => a.distance - b.distance)[0];
-    setActive(nearest && nearest.distance < 13 ? nearest.node.id : null);
+    const nextActive = nearest && nearest.distance < 13 ? nearest.node.id : null;
+    setActive((current) => current === nextActive ? current : nextActive);
     if (!reduceMotion && heroRef.current) {
       const dx = (x - 50) / 50;
       const dy = (y - 50) / 50;
@@ -101,17 +101,14 @@ function App() {
       ref={sceneRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={() => {
-        setPointerInside(false);
         setActive(null);
+        sceneRef.current?.style.setProperty("--focus-opacity", "0");
+        sceneRef.current?.style.setProperty("--cursor-x", "50%");
+        sceneRef.current?.style.setProperty("--cursor-y", "50%");
         if (!reduceMotion) {
           gsap.to(".city-layer, .character-layer", { x: 0, y: 0, duration: 1.1, ease: "power3.out" });
         }
       }}
-      style={{
-        "--cursor-x": `${cursor.x}%`,
-        "--cursor-y": `${cursor.y}%`,
-        "--focus-opacity": pointerInside && activeNode ? 1 : 0,
-      } as React.CSSProperties}
     >
       <div className="city-layer">
         <div className="city-photo" />
