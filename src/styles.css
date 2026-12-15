@@ -15,3 +15,29 @@
 @media(max-width:800px){.app-shell{min-height:600px}.topbar,.footer{left:22px;right:22px}.topbar{top:20px}.top-status{display:none}.intro-copy{left:7%;top:22%}.intro-copy h1{font-size:clamp(58px,13vw,90px)}.character-layer{left:31%;width:70%;height:65%;opacity:.68}.network-node{min-width:70px;gap:6px}.node-box{width:22px;height:22px}.node-label{font-size:7px;letter-spacing:0}.side-readout{right:5%;top:14%}.side-readout strong{font-size:24px}.bottom-readout{left:22px;bottom:11%}.footer{bottom:17px;font-size:7px}.footer span:last-child{display:none}.network-lines{opacity:.75}.access-panel{right:20px}.node-preview{display:none}}
 @media(max-width:480px){.intro-copy{top:19%}.intro-copy p{font-size:11px}.character-layer{left:25%;width:85%;height:57%;opacity:.52}.network-node{min-width:60px;padding:5px}.node-label{font-size:6px}.node-box{width:19px;height:19px}.side-readout{top:auto;bottom:19%;right:22px}.side-readout strong{font-size:21px}.bottom-readout{bottom:9%;font-size:7px;gap:8px}.footer span:nth-child(2){display:none}.network-center{top:55%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* Full content pages opened from the network nodes */
+.intro-copy{z-index:0}
+.character-layer{z-index:1}
+.page-view{position:absolute;inset:0;z-index:30;overflow-y:auto;background:linear-gradient(115deg,rgba(4,10,14,.97),rgba(7,17,21,.91) 58%,rgba(5,12,16,.96));backdrop-filter:blur(18px);animation:pageReveal .42s ease both;padding:34px 5.2% 28px;display:flex;flex-direction:column}
+.page-view:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(184,255,106,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(184,255,106,.12) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(90deg,#000,transparent 90%)}
+.page-top,.page-bottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;font:9px var(--mono);letter-spacing:.13em;color:#b7c8c3}
+.back-to-network,.page-close{border:1px solid #b8ff6a55;background:#0b171b;color:var(--mint);padding:12px 15px;font:9px var(--mono);letter-spacing:.12em;cursor:pointer}
+.page-close{font-size:22px;padding:4px 12px;color:#e9f2ed;border-color:#ffffff40}
+.page-content{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.8fr);gap:8%;width:min(1180px,100%);margin:auto; padding:7vh 0}
+.page-kicker{font:10px var(--mono);letter-spacing:.2em;color:var(--mint)}
+.page-main-copy h2{font:800 clamp(52px,7vw,96px)/.88 var(--display);letter-spacing:-.025em;text-transform:uppercase;margin:24px 0;color:#f2f5f4;max-width:760px}
+.page-intro{font-size:15px;line-height:1.9;color:#c1cfca;max-width:650px}
+.page-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:42px}
+.page-fact{border-top:1px solid #b8ff6a75;padding-top:13px;display:flex;flex-direction:column;gap:9px}
+.page-fact small,.page-section>span{font:8px var(--mono);letter-spacing:.13em;color:#91a8a0}
+.page-fact strong{font:500 12px var(--mono);color:#e6f1eb}
+.page-sections{align-self:center;border-left:1px solid #b8ff6a55;padding-left:28px}
+.page-section{padding:0 0 24px;margin:0 0 24px;border-bottom:1px solid #ffffff1c}
+.page-section:last-child{margin-bottom:0}
+.page-section h3{font:600 27px var(--display);text-transform:uppercase;letter-spacing:.04em;margin:9px 0}
+.page-section p{font-size:12px;line-height:1.85;color:#b4c3be;margin:0;max-width:460px}
+.page-bottom{border-top:1px solid #ffffff20;padding-top:17px;color:#839a93}
+@keyframes pageReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){.page-view{padding:20px 22px}.page-content{grid-template-columns:1fr;gap:34px;padding:7vh 0 5vh}.page-main-copy h2{font-size:clamp(48px,12vw,76px)}.page-intro{font-size:13px}.page-facts{margin-top:26px}.page-sections{padding-left:18px}.page-top>span{display:none}.page-bottom{font-size:7px}.page-bottom span:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){.page-view{animation:none}}
