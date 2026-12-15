@@ -74,11 +74,11 @@ function App() {
     const y = ((event.clientY - rect.top) / rect.height) * 100;
     sceneRef.current?.style.setProperty("--cursor-x", `${x}%`);
     sceneRef.current?.style.setProperty("--cursor-y", `${y}%`);
-    sceneRef.current?.style.setProperty("--focus-opacity", "1");
     const nearest = nodes
       .map((node) => ({ node, distance: Math.hypot(node.x - x, (node.y - y) * 1.15) }))
       .sort((a, b) => a.distance - b.distance)[0];
     const nextActive = nearest && nearest.distance < 13 ? nearest.node.id : null;
+    sceneRef.current?.style.setProperty("--focus-opacity", nextActive ? "1" : "0");
     setActive((current) => current === nextActive ? current : nextActive);
     if (!reduceMotion && heroRef.current) {
       const dx = (x - 50) / 50;
