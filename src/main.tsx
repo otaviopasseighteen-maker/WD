@@ -189,14 +189,11 @@ function App() {
       </header>
 
       <section className="hero" ref={heroRef} aria-label="Rede de navegação Watch Dogs 2">
-        <div className="character-layer" aria-hidden="true">
+        <div className={`character-layer focus-${active ?? "idle"}`} aria-hidden="true">
           <div className="character-aura" />
-          <div className="character-silhouette">
-            <div className="hood" />
-            <div className="head"><span className="mask" /></div>
-            <div className="body-shape"><span className="jacket-line" /></div>
-          </div>
-          <div className="character-caption">FIG. 01 <span>OPERADOR IDENTIFICADO</span></div>
+          <img className="marcus-render" src="https://www.kindpng.com/picc/m/269-2695487_watch-dogs-2-marcus-holloway-watch-dogs-2.png" alt="" draggable="false" />
+          <div className="character-scanline" />
+          <div className="character-caption">FIG. 01 <span>{active ? `FOCO / ${nodes.find((node) => node.id === active)?.label}` : "OPERADOR IDENTIFICADO"}</span></div>
         </div>
 
         <div className="intro-copy">
