@@ -55,4 +55,6 @@
 @keyframes pageReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:800px){.page-view{padding:20px 22px}.page-content{grid-template-columns:1fr;gap:34px;padding:7vh 0 5vh}.page-main-copy h2{font-size:clamp(48px,12vw,76px)}.page-intro{font-size:13px}.page-facts{margin-top:26px}.page-sections{padding-left:18px}.page-top>span{display:none}.page-bottom{font-size:7px}.page-bottom span:last-child{display:none}}
 @media(prefers-reduced-motion:reduce){.page-view{animation:none}}
-\n@media(max-width:800px){.character-layer{left:28%;width:66%;height:66%;bottom:-2%;opacity:.9}.marcus-render{transform:translateY(2%) scale(1.02)}.character-caption{font-size:7px}}\n@media(max-width:480px){.character-layer{left:20%;width:78%;height:58%;opacity:.8}.marcus-render{transform:translateY(2%) scale(1)}.character-caption{display:none}}\n
+
+@media(max-width:800px){.character-layer{left:28%;width:66%;height:66%;bottom:-2%;opacity:.9}.marcus-render{transform:translateY(2%) scale(1.02)}.character-caption{font-size:7px}}
+@media(max-width:480px){.character-layer{left:20%;width:78%;height:58%;opacity:.8}.marcus-render{transform:translateY(2%) scale(1)}.character-caption{display:none}}
