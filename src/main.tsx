@@ -76,6 +76,10 @@ function App() {
     const y = ((event.clientY - rect.top) / rect.height) * 100;
     setCursor({ x, y });
     setPointerInside(true);
+    const nearest = nodes
+      .map((node) => ({ node, distance: Math.hypot(node.x - x, (node.y - y) * 1.15) }))
+      .sort((a, b) => a.distance - b.distance)[0];
+    setActive(nearest && nearest.distance < 13 ? nearest.node.id : null);
     if (!reduceMotion && heroRef.current) {
       const dx = (x - 50) / 50;
       const dy = (y - 50) / 50;
@@ -203,7 +207,7 @@ function App() {
       {opened && (
         <div className="access-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
           <div className="panel-top"><span><span className="live-dot" /> ACCESS GRANTED</span><button onClick={() => setOpened(null)} aria-label="Fechar painel">×</button></div>
-          <span className="panel-index">DEDSEC DATABASE / {nodes.indexOf(opened) + 1 .toString().padStart(2, "0")}</span>
+          <span className="panel-index">DEDSEC DATABASE / {(nodes.indexOf(opened) + 1).toString().padStart(2, "0")}</span>
           <h2 id="panel-title">{opened.label}</h2>
           <p>{opened.sub}. Este terminal foi localizado na rede de São Francisco. O arquivo completo será conectado nesta etapa do projeto.</p>
           <div className="panel-footer"><span>STATUS: READY</span><span>ENCRYPTED CONNECTION</span></div>
