@@ -113,7 +113,7 @@ function App() {
         "--focus-opacity": pointerInside && activeNode ? 1 : 0,
       } as React.CSSProperties}
     >
-      <div className="city-layer" ref={heroRef}>
+      <div className="city-layer">
         <div className="city-photo" />
         <div className="city-grain" />
       </div>
@@ -129,7 +129,7 @@ function App() {
         <button className="icon-button" aria-label="Abrir menu"><Menu size={19} /></button>
       </header>
 
-      <section className="hero" aria-label="Rede de navegação Watch Dogs 2">
+      <section className="hero" ref={heroRef} aria-label="Rede de navegação Watch Dogs 2">
         <div className="character-layer" aria-hidden="true">
           <div className="character-aura" />
           <div className="character-silhouette">
