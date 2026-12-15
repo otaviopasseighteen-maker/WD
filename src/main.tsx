@@ -29,6 +29,68 @@ const links = [
   [0, 6], [6, 3], [1, 6], [2, 5], [7, 1], [7, 4],
 ];
 
+type PageContent = { kicker: string; title: string; intro: string; facts: { label: string; value: string }[]; sections: { title: string; text: string }[] };
+
+const pageContent: Record<string, PageContent> = {
+  characters: {
+    kicker: "PERFIS / IDENTIDADES CONECTADAS",
+    title: "Pessoas por trás da máscara",
+    intro: "Conheça Marcus Holloway e os integrantes da DedSec de São Francisco. Cada pessoa traz habilidades, motivações e uma maneira própria de desafiar o sistema.",
+    facts: [{ label: "PROTAGONISTA", value: "Marcus Holloway" }, { label: "COLETIVO", value: "DedSec São Francisco" }, { label: "CIDADE", value: "Bay Area, Califórnia" }],
+    sections: [{ title: "Marcus Holloway", text: "Hacker habilidoso que transforma criatividade, tecnologia e improviso em ferramentas para expor abusos de poder." }, { title: "Wrench", text: "Especialista em engenharia e caos tecnológico, conhecido por sua máscara expressiva e personalidade imprevisível." }, { title: "Sitara, Josh e Horatio", text: "Uma equipe com talentos complementares: comunicação, análise, estratégia e ação nas ruas." }]
+  },
+  story: {
+    kicker: "ARQUIVO NARRATIVO / SAN FRANCISCO",
+    title: "Uma cidade sob vigilância",
+    intro: "Em São Francisco, Marcus se une à DedSec para enfrentar um sistema que transforma dados pessoais em instrumentos de controle. A história acompanha a resistência do grupo e o impacto de suas ações.",
+    facts: [{ label: "UNIVERSO", value: "Watch Dogs 2" }, { label: "CENÁRIO", value: "São Francisco e Bay Area" }, { label: "TEMA CENTRAL", value: "Privacidade e vigilância" }],
+    sections: [{ title: "O sistema", text: "O ctOS 2.0 conecta infraestrutura, serviços e informações da população em uma rede de vigilância." }, { title: "A resistência", text: "A DedSec expõe manipulações, invade sistemas e usa a própria conectividade da cidade para revelar o que está escondido." }, { title: "A escolha", text: "Cada operação amplia a influência do coletivo e coloca em debate os limites entre informação, liberdade e responsabilidade." }]
+  },
+  missions: {
+    kicker: "OPERAÇÕES / DOSSIÊ DE CAMPO",
+    title: "Missões da DedSec",
+    intro: "Planeje infiltrações, explore vulnerabilidades e transforme sistemas conectados em oportunidades. A abordagem pode ser furtiva, remota ou direta.",
+    facts: [{ label: "ABORDAGENS", value: "Furtividade / Hack / Ação" }, { label: "RECURSOS", value: "Equipe e dispositivos" }, { label: "OBJETIVO", value: "Expor o controle" }],
+    sections: [{ title: "Reconhecimento", text: "Observe o ambiente, identifique câmeras, guardas, rotas e dispositivos conectados antes de agir." }, { title: "Infiltração", text: "Use distrações, controle remoto e caminhos alternativos para alcançar áreas restritas." }, { title: "Extração", text: "Conclua o objetivo, recupere evidências e saia da área usando a cidade como cobertura." }]
+  },
+  mechanics: {
+    kicker: "SISTEMAS / JOGABILIDADE",
+    title: "Hackeie o ambiente",
+    intro: "A cidade é um conjunto de sistemas interligados. Interferir neles muda rotas, cria distrações e abre possibilidades para cada abordagem.",
+    facts: [{ label: "SISTEMA", value: "ctOS 2.0" }, { label: "ESTILO", value: "Ação / Stealth / Exploração" }, { label: "CONTROLE", value: "Rede urbana" }],
+    sections: [{ title: "Hacking contextual", text: "Interaja com telefones, câmeras, veículos e infraestrutura para criar vantagens." }, { title: "Movimentação", text: "Combine parkour, direção e exploração vertical para atravessar os distritos." }, { title: "Estilo de jogo", text: "Escolha entre evitar confrontos, manipular o cenário à distância ou assumir uma abordagem mais agressiva." }]
+  },
+  activities: {
+    kicker: "EXPLORAÇÃO / BAY AREA",
+    title: "A cidade é o playground",
+    intro: "Fora das operações principais, São Francisco oferece bairros, encontros, desafios e atividades que ampliam a experiência do mundo aberto.",
+    facts: [{ label: "MAPA", value: "São Francisco e arredores" }, { label: "EXPLORAÇÃO", value: "Urbana / Livre" }, { label: "RITMO", value: "No seu tempo" }],
+    sections: [{ title: "Descobrir a cidade", text: "Explore ruas, telhados, parques e pontos reconhecíveis da Bay Area." }, { title: "Desafios e encontros", text: "Encontre atividades opcionais e situações emergentes pelo mapa." }, { title: "Mobilidade", text: "Use diferentes veículos e caminhos para atravessar a cidade." }]
+  },
+  dedsec: {
+    kicker: "ORGANIZAÇÃO / CANAL SEGURO",
+    title: "Nós somos a DedSec",
+    intro: "Um coletivo descentralizado que usa conhecimento, colaboração e exposição pública para contestar sistemas de vigilância e abuso de poder.",
+    facts: [{ label: "ESTRUTURA", value: "Coletivo hacker" }, { label: "BASE", value: "São Francisco" }, { label: "FERRAMENTA", value: "Informação" }],
+    sections: [{ title: "Propósito", text: "Revelar práticas ocultas e devolver às pessoas o controle sobre seus próprios dados." }, { title: "Colaboração", text: "Cada integrante contribui com competências diferentes; o trabalho em equipe é essencial." }, { title: "Reputação", text: "As ações do grupo circulam pela rede e ajudam a ampliar sua influência." }]
+  },
+  tech: {
+    kicker: "INVENTÁRIO / FERRAMENTAS",
+    title: "Tecnologia de campo",
+    intro: "Smartphone, dispositivos remotos e engenharia improvisada formam o kit de ferramentas da DedSec.",
+    facts: [{ label: "INTERFACE", value: "Smartphone" }, { label: "DISPOSITIVOS", value: "Jumper / Quadricóptero" }, { label: "REDE", value: "Botnet" }],
+    sections: [{ title: "Smartphone", text: "O centro de comando para invadir sistemas, manipular dispositivos e obter informações." }, { title: "Jumper e drone", text: "Unidades remotas que alcançam locais difíceis e permitem observar ou interagir sem expor o operador." }, { title: "Botnet", text: "Recurso que alimenta ações de hacking e amplia as possibilidades de interferência digital." }]
+  },
+  gallery: {
+    kicker: "REGISTROS / EVIDÊNCIAS VISUAIS",
+    title: "Fragmentos da Bay Area",
+    intro: "Um arquivo visual para reunir cenários, personagens, equipamentos e momentos marcantes de Watch Dogs 2.",
+    facts: [{ label: "COLEÇÃO", value: "Watch Dogs 2" }, { label: "LOCAL", value: "Bay Area" }, { label: "STATUS", value: "Arquivo em expansão" }],
+    sections: [{ title: "A cidade", text: "Pontes, ruas, bairros e paisagens que dão identidade ao cenário." }, { title: "O coletivo", text: "Estilo, máscaras, equipamentos e a cultura visual da DedSec." }, { title: "Operações", text: "Registros de infiltrações, dispositivos e momentos da jornada." }]
+  }
+};
+
+
 function App() {
   const [active, setActive] = useState<string | null>(null);
   const [opened, setOpened] = useState<NodeInfo | null>(null);
@@ -202,13 +264,27 @@ function App() {
       )}
 
       {opened && (
-        <div className="access-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
-          <div className="panel-top"><span><span className="live-dot" /> ACCESS GRANTED</span><button onClick={() => setOpened(null)} aria-label="Fechar painel">×</button></div>
-          <span className="panel-index">DEDSEC DATABASE / {(nodes.indexOf(opened) + 1).toString().padStart(2, "0")}</span>
-          <h2 id="panel-title">{opened.label}</h2>
-          <p>{opened.sub}. Este terminal foi localizado na rede de São Francisco. O arquivo completo será conectado nesta etapa do projeto.</p>
-          <div className="panel-footer"><span>STATUS: READY</span><span>ENCRYPTED CONNECTION</span></div>
-        </div>
+        <section className="page-view" role="dialog" aria-modal="true" aria-labelledby="page-title">
+          <header className="page-top">
+            <button className="back-to-network" onClick={() => setOpened(null)}>← VOLTAR À REDE</button>
+            <span><span className="live-dot" /> DEDSEC DATABASE / {(nodes.indexOf(opened) + 1).toString().padStart(2, "0")}</span>
+            <button className="page-close" onClick={() => setOpened(null)} aria-label="Fechar página">×</button>
+          </header>
+          <div className="page-content">
+            <div className="page-main-copy">
+              <span className="page-kicker">{pageContent[opened.id].kicker}</span>
+              <h2 id="page-title">{pageContent[opened.id].title}</h2>
+              <p className="page-intro">{pageContent[opened.id].intro}</p>
+              <div className="page-facts">
+                {pageContent[opened.id].facts.map((fact) => <div className="page-fact" key={fact.label}><small>{fact.label}</small><strong>{fact.value}</strong></div>)}
+              </div>
+            </div>
+            <div className="page-sections">
+              {pageContent[opened.id].sections.map((section, index) => <article className="page-section" key={section.title}><span>0{index + 1} / FILE</span><h3>{section.title}</h3><p>{section.text}</p></article>)}
+            </div>
+          </div>
+          <footer className="page-bottom"><span>WATCH DOGS 2 / SAN FRANCISCO</span><span>CONEXÃO CRIPTOGRAFADA · ACESSO AUTORIZADO</span></footer>
+        </section>
       )}
     </main>
   );
